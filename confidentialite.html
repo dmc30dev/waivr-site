@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Politique de confidentialité — Waivr</title>
+<meta name="description" content="Waivr fonctionne sur ton appareil : tes données de santé restent sur ton téléphone et ne sont envoyées à personne.">
+<!--
+  Page statique, autonome, publiée sur https://waivr.fr/confidentialite.html (dépôt waivr-site,
+  GitHub Pages) → URL déclarée aux stores et inscrite dans les apps : ne jamais la déplacer.
+  Jusqu'au 2026-12-14 elle vivait sur app.waivr.fr (Railway, fermé).
+
+  Volontairement SANS aucune dépendance : pas de JS, pas de police distante, pas de CSS
+  externe. Servie telle quelle, elle reste lisible même si
+  l'app React ne boote pas — c'est le point : un lien store ne doit jamais tomber.
+
+  ⚠️ SOURCE = docs/store/POLITIQUE_CONFIDENTIALITE.md. Toute modification du fond se fait
+  là-bas PUIS ici. Cette page est la version juridiquement opposable.
+-->
+<style>
+  :root {
+    --bg: #0F0F10;
+    --surface: #1A1A1C;
+    --border: #2E2E33;
+    --text: #F5F5F7;
+    --text-secondary: #A8A8AD;
+    --text-muted: #8E8E93;
+    --accent: #7FB8FF;
+    --success: #5FCB8E;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 40px 20px 72px; }
+
+  header { padding-bottom: 24px; border-bottom: 1px solid var(--border); margin-bottom: 32px; }
+  .brand {
+    font-size: 15px; font-weight: 600; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--accent); margin: 0 0 12px;
+  }
+  h1 { font-size: 27px; line-height: 1.25; margin: 0 0 10px; font-weight: 650; letter-spacing: -0.01em; }
+  .updated { margin: 0; font-size: 14px; color: var(--text-muted); }
+
+  h2 {
+    font-size: 19px; line-height: 1.35; font-weight: 620;
+    margin: 40px 0 12px; letter-spacing: -0.005em;
+  }
+  p { margin: 0 0 14px; color: var(--text-secondary); }
+  p strong, li strong { color: var(--text); font-weight: 600; }
+  a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(127, 184, 255, 0.35); }
+  a:hover { border-bottom-color: var(--accent); }
+
+  ul { margin: 0 0 14px; padding-left: 22px; color: var(--text-secondary); }
+  li { margin-bottom: 8px; }
+  li::marker { color: var(--text-muted); }
+
+  /* Le § « tes données restent chez toi » est le cœur du document : il est mis en relief
+     parce que c'est la seule chose que la plupart des gens liront. */
+  .keystone {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--success);
+    border-radius: 10px;
+    padding: 20px 22px 8px;
+    margin: 0 0 18px;
+  }
+  .keystone p:first-child { color: var(--text); font-size: 17px; }
+  .checks { list-style: none; padding: 0; margin: 0 0 12px; }
+  .checks li { padding-left: 26px; position: relative; }
+  .checks li::before {
+    content: "✓"; position: absolute; left: 0; top: 0;
+    color: var(--success); font-weight: 700;
+  }
+
+  .note {
+    border-left: 2px solid var(--border);
+    padding: 2px 0 2px 16px;
+    margin: 0 0 14px;
+    color: var(--text-muted);
+    font-size: 15px;
+  }
+
+  .table-scroll { overflow-x: auto; margin: 0 0 16px; -webkit-overflow-scrolling: touch; }
+  table { border-collapse: collapse; width: 100%; min-width: 520px; font-size: 15px; }
+  th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { color: var(--text); font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; }
+  td { color: var(--text-secondary); }
+  td:first-child { color: var(--text); }
+
+  footer {
+    margin-top: 48px; padding-top: 24px;
+    border-top: 1px solid var(--border);
+    font-size: 14px; color: var(--text-muted);
+  }
+  footer p { color: var(--text-muted); }
+
+  @media (max-width: 480px) {
+    .wrap { padding: 28px 16px 56px; }
+    h1 { font-size: 24px; }
+    h2 { font-size: 18px; margin-top: 34px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="brand">Waivr</p>
+  <h1>Politique de confidentialité</h1>
+  <p class="updated">Dernière mise à jour : 1er août 2026</p>
+</header>
+
+<h2>1. Qui sommes-nous</h2>
+<p>
+  Waivr est une application mobile de <strong>bien-être</strong> dédiée à la gestion du craving
+  (l'envie pressante liée à une addiction). Le responsable du traitement des données est
+  <strong>Thomas Pretet</strong>, entrepreneur individuel exerçant sous le nom commercial
+  <strong>DMCDev</strong>, immatriculé au RCS de Nîmes sous le numéro <strong>502 294 556</strong>
+  — 8 rue Vespasien, 30000 Nîmes.
+  Contact : <a href="mailto:privacy@waivr.fr">privacy@waivr.fr</a>.
+</p>
+<p>Waivr <strong>ne remplace pas un suivi médical</strong> et ne pose aucun diagnostic.</p>
+
+<h2>2. Le principe : tes données restent sur ton téléphone</h2>
+<div class="keystone">
+  <p>
+    <strong>Waivr fonctionne intégralement sur ton appareil.</strong> Les informations que tu
+    saisis — sessions de craving, questionnaire, tes « bonnes raisons », tes statistiques —
+    sont stockées localement, sur ton téléphone uniquement.
+  </p>
+  <ul class="checks">
+    <li>Elles <strong>ne sont pas envoyées</strong> à nos serveurs.</li>
+    <li>Elles <strong>ne transitent pas</strong> par Internet.</li>
+    <li>Elles <strong>ne sont partagées avec aucun tiers</strong> : pas d'annonceur, pas de
+      mesure d'audience, pas de courtier de données.</li>
+    <li>Aucun compte, aucune adresse email n'est requise pour utiliser l'app.</li>
+  </ul>
+</div>
+<p>
+  Concrètement : nous, l'éditeur, <strong>n'avons pas accès</strong> à tes données. Elles vivent
+  sur ton appareil, sous ton contrôle.
+</p>
+
+<h2>3. Quelles données, et pourquoi</h2>
+<div class="table-scroll">
+<table>
+  <thead>
+    <tr><th>Donnée</th><th>Nature</th><th>Finalité</th><th>Où</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Sessions de craving (horodatage, durée, issue)</td>
+      <td>Santé</td><td>Afficher ton historique et ta progression</td><td>Local</td>
+    </tr>
+    <tr>
+      <td>Questionnaire d'entrée (dont AUDIT alcool)</td>
+      <td>Santé sensible</td><td>Adapter l'accompagnement, garde-fou de sécurité</td><td>Local</td>
+    </tr>
+    <tr>
+      <td>Profil d'addiction (substance, contexte)</td>
+      <td>Santé sensible</td><td>Personnaliser la session</td><td>Local</td>
+    </tr>
+    <tr>
+      <td>Tes « bonnes raisons » (texte libre)</td>
+      <td>Personnelle</td><td>Te les relire dans le moment de craving</td><td>Local</td>
+    </tr>
+    <tr>
+      <td>Réglages de l'app</td>
+      <td>Technique</td><td>Faire fonctionner l'app</td><td>Local</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<p>
+  Ces données relèvent de la <strong>santé</strong> (catégorie sensible au sens du RGPD,
+  art. 9). C'est précisément pourquoi elles restent sur ton appareil : la minimisation par
+  conception.
+</p>
+
+<h2>4. Base légale</h2>
+<p>
+  Le traitement local repose sur ton <strong>consentement</strong> (art. 6.1.a et 9.2.a RGPD),
+  donné à l'installation et à l'usage. Tu peux le retirer à tout moment en effaçant tes données
+  ou en désinstallant l'app.
+</p>
+
+<h2>5. Durée de conservation</h2>
+<p>
+  Tes données sont conservées <strong>tant que l'application est installée</strong> et que tu ne
+  les effaces pas. Elles n'ont pas de durée imposée par nous, puisque nous n'y avons pas accès.
+</p>
+
+<h2>6. Tes droits</h2>
+<p>
+  Nous n'avons accès à <strong>aucune</strong> de tes données : nous ne pouvons donc ni te les
+  communiquer, ni les corriger, ni les effacer à ta place. Ces droits, tu les exerces
+  <strong>directement sur ton appareil</strong>, et sans nous demander la permission :
+</p>
+<ul>
+  <li><strong>Accès</strong> : ton historique de sessions et tes statistiques sont consultables
+    dans l'app.</li>
+  <li><strong>Effacement</strong> : le menu profil contient un bouton
+    <strong>« Effacer mes données »</strong>. Après une confirmation, il supprime de ton
+    appareil ton profil, tes « bonnes raisons » et l'historique de tes sessions ; l'app
+    redémarre vierge. <strong>C'est irréversible et il n'en existe aucune copie</strong> —
+    nous n'avons rien de notre côté à restaurer. Désinstaller l'application produit le même
+    résultat.</li>
+  <li><strong>Rectification</strong> : les données saisies à l'entrée (questionnaire, « bonnes
+    raisons ») ne sont pas encore modifiables après coup dans l'app. En attendant, le moyen
+    disponible est l'effacement ci-dessus suivi d'une nouvelle saisie. Une édition en place est
+    prévue.</li>
+  <li><strong>Portabilité</strong> : nous ne détenons rien à te transmettre. Une fonction
+    d'export local est prévue ; elle n'existe pas encore. Tant qu'elle n'existe pas,
+    l'effacement ne peut pas être précédé d'une sauvegarde.</li>
+  <li><strong>Opposition / retrait du consentement</strong> : utilise « Effacer mes données »,
+    puis cesse d'utiliser l'app ou désinstalle-la.</li>
+</ul>
+<p>
+  Pour toute question, écris à <a href="mailto:privacy@waivr.fr">privacy@waivr.fr</a>. Tu peux
+  aussi saisir la <a href="https://www.cnil.fr" rel="noopener">CNIL</a> si tu estimes tes droits
+  non respectés.
+</p>
+
+<h2>7. Partage et transferts</h2>
+<p>
+  <strong>Aucun.</strong> Tes données ne sont ni vendues, ni louées, ni transmises. Aucun
+  transfert hors Union européenne, puisqu'elles ne quittent pas ton appareil.
+</p>
+<p>
+  L'app ne contient <strong>ni régie publicitaire, ni outil de mesure d'audience, ni SDK
+  tiers</strong> de quelque nature. Seule exception, et elle est à ton initiative : Waivr
+  propose des <strong>liens vers des annuaires de professionnels</strong> (annuaire santé,
+  Fédération Addiction). Si tu cliques, ton navigateur s'ouvre sur ces sites, qui appliquent
+  alors <em>leur</em> politique — nous ne leur transmettons rien te concernant, et nous ne
+  savons pas si tu as cliqué.
+</p>
+
+<h2>8. Sécurité</h2>
+<p>
+  Tes données bénéficient des protections de ton système d'exploitation (chiffrement du stockage
+  de l'appareil). Nous te recommandons de protéger ton téléphone par code ou biométrie.
+</p>
+
+<h2>9. Mineurs</h2>
+<p>
+  Waivr traite de sujets d'addiction et s'adresse à un public <strong>adulte</strong>. Nous ne
+  collectons pas sciemment de données de mineurs.
+</p>
+
+<h2>10. Évolution de cette politique</h2>
+<p>
+  Waivr pourrait, dans une <strong>version future</strong>, proposer une synchronisation cloud
+  optionnelle sur un hébergement agréé <strong>données de santé (HDS)</strong>. Ce serait une
+  fonctionnalité nouvelle, soumise à un <strong>consentement distinct</strong>, et cette
+  politique ainsi que nos déclarations sur les stores seraient mises à jour en conséquence
+  <strong>avant</strong> toute mise en service. Tant que tu ne vois pas une telle mise à jour,
+  le principe du §2 s'applique : tes données restent locales.
+</p>
+
+<h2>11. Contact</h2>
+<p>
+  <strong>Thomas Pretet — DMCDev</strong> (entrepreneur individuel, RCS Nîmes 502 294 556) —
+  <a href="mailto:privacy@waivr.fr">privacy@waivr.fr</a> — 8 rue Vespasien, 30000 Nîmes.
+</p>
+
+<footer>
+  <p>Waivr — application de bien-être. Ne remplace pas un suivi médical.</p>
+</footer>
+
+</div>
+</body>
+</html>

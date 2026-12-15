@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waivr</title>
+<meta name="description" content="Waivr — une application pour traverser le craving. Ne remplace pas un suivi médical.">
+<!-- Site minimal : il porte les pages que les stores exigent. Aucune dépendance, aucun suivi. -->
+<style>
+  :root { --bg: #070F22; --text: #F5F5F7; --muted: #A8A8AD; --accent: #A1EAFF; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; min-height: 100vh; display: flex; align-items: center;
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.6; -webkit-font-smoothing: antialiased;
+  }
+  main { width: 100%; max-width: 560px; margin: 0 auto; padding: 48px 16px; }
+  h1 { font-size: 15px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin: 0 0 28px; }
+  .statement { font-size: 26px; line-height: 1.35; margin: 0 0 40px; font-weight: 500; }
+  .statement span { display: block; color: var(--muted); }
+  .statement span:first-child { color: var(--text); }
+  nav a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(161, 234, 255, 0.35); }
+  footer { margin-top: 48px; font-size: 14px; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Waivr</h1>
+  <p class="statement">
+    <span>La vague arrive.</span>
+    <span>Tu ne la combats pas.</span>
+    <span>Tu la laisses passer.</span>
+  </p>
+  <nav><a href="confidentialite.html">Politique de confidentialité</a></nav>
+  <footer>Waivr ne remplace pas un suivi médical.</footer>
+</main>
+</body>
+</html>
